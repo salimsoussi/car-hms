@@ -1,5 +1,5 @@
-# SEG 3502 — Projet de l'automne 2026 — Livrable 2 : Domaine
-
+# SEG 3502 - Projet de l'automne 2026 - Livrable 2 : Domaine
+**Groupe :** 8
 **Produit :** CAR-HMS, système de gestion des événements de randonnée du Cairn
 **Professeur :** Kalonji Kalala
 **Date :** 4 décembre 2026
