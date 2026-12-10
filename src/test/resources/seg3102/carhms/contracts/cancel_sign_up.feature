@@ -28,11 +28,11 @@ Fonctionnalité: Annuler une inscription (CancelSignUp.cancelSignUp)
     Et le statut de la randonnée ne change pas
 
   Scénario: Date limite passée
-    Étant donné que la randonnée est fermée
+    Étant donné que "ana@mail.com" a une inscription confirmée à une randonnée fermée
     Quand "ana@mail.com" annule son inscription
     Alors l'annulation est refusée et l'inscription ne change pas
 
   Scénario: Inscription d'un autre randonneur
     Étant donné que l'inscription appartient à "bob@mail.com"
-    Quand "ana@mail.com" tente de l'annuler
+    Quand "ana@mail.com" tente d'annuler cette inscription
     Alors l'annulation est refusée

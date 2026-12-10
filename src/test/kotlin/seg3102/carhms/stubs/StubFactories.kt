@@ -1,0 +1,77 @@
+package seg3102.carhms.stubs
+
+import seg3102.carhms.domain.common.Difficulty
+import seg3102.carhms.domain.hike.entities.Hike
+import seg3102.carhms.domain.hike.factories.HikeFactory
+import seg3102.carhms.domain.hike.valueobjects.HikePlan
+import seg3102.carhms.domain.hiker.entities.Hiker
+import seg3102.carhms.domain.hiker.factories.HikerFactory
+import seg3102.carhms.domain.hiker.valueobjects.HikerRegistration
+import seg3102.carhms.domain.hiker.valueobjects.MembershipStatus
+import seg3102.carhms.domain.hiker.valueobjects.Waiver
+import seg3102.carhms.domain.registration.entities.SignUp
+import seg3102.carhms.domain.registration.factories.SignUpFactory
+import seg3102.carhms.domain.registration.valueobjects.SignUpStatus
+import seg3102.carhms.domain.trail.entities.Trail
+import seg3102.carhms.domain.trail.factories.TrailFactory
+import seg3102.carhms.domain.trail.valueobjects.TrailData
+import java.time.LocalDateTime
+import java.util.UUID
+
+class StubHikeFactory : HikeFactory {
+    override fun createHike(
+        organizerEmail: String,
+        trailId: String,
+        difficulty: Difficulty,
+        plan: HikePlan,
+        createdAt: LocalDateTime,
+    ) = Hike(
+        id = UUID.randomUUID(),
+        organizerEmail = organizerEmail,
+        trailId = trailId,
+        difficulty = difficulty,
+        title = plan.title,
+        description = plan.description,
+        startDateTime = plan.startDateTime,
+        expectedDuration = plan.expectedDuration,
+        registrationDeadline = plan.registrationDeadline,
+        capacity = plan.capacity,
+        createdAt = createdAt,
+    )
+}
+
+class StubHikerFactory : HikerFactory {
+    override fun createHiker(registration: HikerRegistration, registeredAt: LocalDateTime) = Hiker(
+        email = registration.email,
+        firstName = registration.firstName,
+        lastName = registration.lastName,
+        phoneNumber = registration.phoneNumber,
+        address = registration.address,
+        dateOfBirth = registration.dateOfBirth,
+        emergencyContact = registration.emergencyContact,
+        skillLevel = registration.skillLevel,
+        waiver = Waiver(registeredAt, registration.legalGuardianName),
+        membershipStatus = MembershipStatus.ACTIVE,
+    )
+}
+
+class StubSignUpFactory : SignUpFactory {
+    override fun createSignUp(hikeId: UUID, hikerEmail: String, signedUpAt: LocalDateTime, status: SignUpStatus) =
+        SignUp(UUID.randomUUID(), hikeId, hikerEmail, signedUpAt, status)
+}
+
+class StubTrailFactory : TrailFactory {
+    override fun createTrail(data: TrailData) = Trail(
+        id = data.trailId,
+        name = data.name,
+        type = data.type,
+        surface = data.surface,
+        difficulty = data.difficulty,
+        season = data.season,
+        sector = data.sector,
+        zone = data.zone,
+        parkingAvailable = data.parkingAvailable,
+        hikingAllowed = data.hikingAllowed,
+        startPoint = data.startPoint,
+    )
+}
