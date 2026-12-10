@@ -1102,6 +1102,10 @@ Un outil d'IA générative (Claude) a été utilisé comme assistance à l'impl�
 
 Le workflow `.github/workflows/contrats.yml` se lance à la main (`workflow_dispatch`). Il installe Java 21, exécute `./gradlew test` et publie les rapports. Délai maximal : 15 minutes.
 
+- Exécution de validation (réussite de tous les tests) : [Contrats Cucumber #1](https://github.com/salimsoussi/car-hms/actions/runs/48443090717)
+
+*(Note : le workflow a été intégré au dépôt en même temps que l'implémentation complète du domaine ; il n'y a donc pas d'exécution antérieure.)*
+
 ## 9. Références
 
 - CAR-Req-01, exigences initiales du CAR-HMS, SEG 3502, automne 2026
