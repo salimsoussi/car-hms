@@ -1,7 +1,5 @@
 # SEG 3502 - Projet de l'automne 2026 - Livrable 2 : Domaine
 
-**Groupe :** 8
-
 **Produit :** CAR-HMS, système de gestion des événements de randonnée du Cairn
 
 **Professeur :** Kalonji Kalala
@@ -14,6 +12,8 @@
 | --- | --- | --- |
 | Mady Kane | 300328381 | [MadyKane](https://github.com/MadyKane) |
 | Soussi Salim | 300185840 | [salimsoussi](https://github.com/salimsoussi) |
+
+**Groupe :** 8
 
 ## 1. Sommaire exécutif
 
