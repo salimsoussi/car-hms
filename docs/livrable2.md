@@ -7,7 +7,7 @@
 
 | Membre | Numéro d'étudiant | GitHub |
 | --- | --- | --- |
-| Mady Kanę | 300328381 | [MadyKane](https://github.com/MadyKane) |
+| Mady Kane | 300328381 | [MadyKane](https://github.com/MadyKane) |
 | Soussi Salim | 300185840 | [salimsoussi](https://github.com/salimsoussi) |
 
 ## 1. Sommaire exécutif
