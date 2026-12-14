@@ -67,7 +67,10 @@ class DemoDataLoader(
 
         val now = clock.now()
         val trails = tx.run { createHike.listAvailableTrails() }
-        fun trailFor(date: LocalDateTime, vararg difficulties: String): TrailSummaryDto? = trails.firstOrNull { t ->
+        // Sentiers qui ont un vrai nom d'abord (la CCN numérote certains segments sans les nommer).
+        val numbered = Regex("^Sentier \\d+$")
+        val named = trails.sortedBy { if (numbered.matches(it.name)) 1 else 0 }
+        fun trailFor(date: LocalDateTime, vararg difficulties: String): TrailSummaryDto? = named.firstOrNull { t ->
             t.difficulty in difficulties && Season.valueOf(t.season).includes(date.toLocalDate())
         }
 

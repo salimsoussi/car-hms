@@ -105,7 +105,7 @@ internal object NccTrailTranslator {
 
     private fun trailName(props: JsonNode): String? {
         val fr = text(props, "TRAIL_NAME_FR")
-        if (fr.isNotBlank() && fr != "N/A") return fr
+        if (fr.isNotBlank() && fr != "N/A") return if (fr.all { it.isDigit() }) "Sentier $fr" else fr
         val number = text(props, "TRAIL_NUMB")
         return if (number.isNotBlank() && number != "N/A") "Sentier $number" else null
     }

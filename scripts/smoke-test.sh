@@ -48,7 +48,7 @@ check "connexion administrateur" 200 "$(login admin admin@cairn.ca)"
 check "profil d'un randonneur" 200 "$(call admin GET '/api/admin/hikers?email=bob@cairn.ca')"
 check "suspension de l'adhésion" 200 "$(call admin PUT '/api/admin/hikers/membership?email=bob@cairn.ca' '{"membershipStatus":"SUSPENDUE"}')"
 check "rapport" 200 "$(call admin GET "/api/admin/report?trailId=$TRAIL&from=2026-01-01&to=2027-12-31")"
-check "horloge +30 h" 200 "$(call admin POST /api/admin/clock/advance '{"hours":30}')"
+check "horloge +6 h" 200 "$(call admin POST /api/admin/clock/advance '{"hours":6}')"
 check "minuterie" 200 "$(call admin POST /api/admin/timer/run)"
 cat "$TMP/body"; echo
 check "déconnexion" 200 "$(call admin POST /api/auth/logout)"
