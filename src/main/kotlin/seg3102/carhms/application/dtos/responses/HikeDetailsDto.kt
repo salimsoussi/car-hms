@@ -16,4 +16,7 @@ data class HikeDetailsDto(
     val remainingPlaces: Int,
     val status: String,
     val organizerName: String,
+    val organizerEmail: String = "",
+    val meetingLatitude: Double? = null,
+    val meetingLongitude: Double? = null,
 )

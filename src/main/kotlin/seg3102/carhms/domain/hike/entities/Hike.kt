@@ -3,6 +3,7 @@ package seg3102.carhms.domain.hike.entities
 import seg3102.carhms.domain.common.Difficulty
 import seg3102.carhms.domain.common.DomainException
 import seg3102.carhms.domain.hike.valueobjects.HikeStatus
+import seg3102.carhms.domain.hike.valueobjects.MeetingPoint
 import seg3102.carhms.domain.hike.valueobjects.StatusChange
 import java.time.Duration
 import java.time.LocalDateTime
@@ -23,11 +24,14 @@ class Hike(
     createdAt: LocalDateTime,
     status: HikeStatus = HikeStatus.OUVERTE,
     reminderSent: Boolean = false,
+    history: List<StatusChange> = emptyList(),
+    val meetingPoint: MeetingPoint? = null,
 ) {
     var status = status; private set
     var reminderSent = reminderSent; private set
 
-    private val statusChanges = mutableListOf(StatusChange(HikeStatus.OUVERTE, organizerEmail, createdAt))
+    private val statusChanges = history.ifEmpty { listOf(StatusChange(HikeStatus.OUVERTE, organizerEmail, createdAt)) }
+        .toMutableList()
 
     /** Étapes du cycle de vie (la première consigne le créateur). */
     val history: List<StatusChange> get() = statusChanges.toList()
@@ -76,6 +80,10 @@ class Hike(
         if (!at.isBefore(startDateTime)) throw DomainException("randonnée commencée ou terminée")
         changeStatus(HikeStatus.ANNULEE, requester, at, reason)
     }
+
+    /** Date limite atteinte et randonnée encore ouverte ou complète : la minuterie doit la fermer. */
+    fun needsClosing(now: LocalDateTime): Boolean =
+        (status == HikeStatus.OUVERTE || status == HikeStatus.COMPLETE) && !now.isBefore(registrationDeadline)
 
     /** CU-09 : rappel dû dans les 24 h avant le début, une seule fois (H15). */
     fun needsReminder(now: LocalDateTime): Boolean =

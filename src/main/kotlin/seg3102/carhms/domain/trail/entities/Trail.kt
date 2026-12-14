@@ -4,6 +4,7 @@ import seg3102.carhms.domain.common.Difficulty
 import seg3102.carhms.domain.common.Season
 import seg3102.carhms.domain.trail.valueobjects.GeoPoint
 import seg3102.carhms.domain.trail.valueobjects.TrailData
+import seg3102.carhms.domain.trail.valueobjects.TrailRoute
 import java.time.LocalDate
 
 /** Sentier de la CCN (racine de l'agrégat Sentier), copie locale. */
@@ -19,6 +20,7 @@ class Trail(
     parkingAvailable: Boolean,
     hikingAllowed: Boolean,
     startPoint: GeoPoint,
+    route: TrailRoute = TrailRoute.EMPTY,
 ) {
     var name = name; private set
     var type = type; private set
@@ -30,6 +32,7 @@ class Trail(
     var parkingAvailable = parkingAvailable; private set
     var hikingAllowed = hikingAllowed; private set
     var startPoint = startPoint; private set
+    var route = route; private set
 
     fun isOpenOn(date: LocalDate): Boolean = season.includes(date)
 
@@ -41,5 +44,6 @@ class Trail(
         sector = data.sector; zone = data.zone
         parkingAvailable = data.parkingAvailable; hikingAllowed = data.hikingAllowed
         startPoint = data.startPoint
+        route = data.route
     }
 }

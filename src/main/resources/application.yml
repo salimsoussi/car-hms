@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: car-hms
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:carhms;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  sql:
+    init:
+      mode: always
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+      write-durations-as-timestamps: false
+
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 2h
+      cookie:
+        http-only: true
+        same-site: lax
+
+carhms:
+  zone: America/Toronto
+  mail-from: noreply@cairn.ca
+  demo-data: ${DEMO_DATA:true}
+  timer:
+    delay-ms: ${TIMER_DELAY_MS:60000}
+
+ncc:
+  # API publique de la CCN (ArcGIS) ; la réplique locale sert de secours.
+  api-url: ${NCC_API_URL:https://services2.arcgis.com/WLyMuW006nKOfa5Z/arcgis/rest/services/NCC_Paths_and_Trails/FeatureServer/1}
+  replica: classpath:ncc/sentiers-replique.geojson
+
+weather:
+  # Open-Meteo (gratuit, sans clé). Mettre une adresse invalide pour simuler une panne.
+  base-url: ${WEATHER_URL:https://api.open-meteo.com/v1/forecast}
+
+logging:
+  level:
+    seg3102.carhms: INFO

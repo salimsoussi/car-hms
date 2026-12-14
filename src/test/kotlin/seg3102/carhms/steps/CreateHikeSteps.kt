@@ -30,6 +30,7 @@ class CreateHikeSteps(private val world: World) {
         deadline: LocalDateTime? = null,
         capacity: Int = 12,
         trailId: String = world.trailIdOf(trailName),
+        meeting: Pair<Double, Double>? = null,
     ) {
         val startDateTime = World.dateTime(start)
         world.result = world.createHike.createHike(
@@ -42,8 +43,15 @@ class CreateHikeSteps(private val world: World) {
                 expectedDuration = Duration.ofHours(hours.toLong()),
                 registrationDeadline = deadline ?: startDateTime.minusDays(2),
                 capacity = capacity,
+                meetingLatitude = meeting?.first,
+                meetingLongitude = meeting?.second,
             )
         )
+    }
+
+    private fun coordinates(text: String): Pair<Double, Double> {
+        val (latitude, longitude) = text.split(",").map { it.trim().toDouble() }
+        return latitude to longitude
     }
 
     // --- Contexte ------------------------------------------------------------------------------
@@ -91,6 +99,21 @@ class CreateHikeSteps(private val world: World) {
 
     @When("l'organisateur crée une randonnée sur {string}")
     fun createsOnTrail(trail: String) = create(trail)
+
+    @When("l'organisateur crée une randonnée sur {string} avec le point de rencontre {string}")
+    fun createsWithMeetingPoint(trail: String, point: String) = create(trail, meeting = coordinates(point))
+
+    @Then("son point de rencontre {string} est enregistré et affiché avec le tracé du sentier")
+    fun meetingPointRecorded(point: String) {
+        val (latitude, longitude) = coordinates(point)
+        val hike = world.currentHike
+        assertEquals(latitude, hike.meetingPoint!!.latitude)
+        assertEquals(longitude, hike.meetingPoint!!.longitude)
+        val details = assertNotNull(world.browseHikes.getHikeDetails(hike.id))
+        assertEquals(latitude, details.meetingLatitude)
+        assertEquals(longitude, details.meetingLongitude)
+        assertTrue(details.trail.route.isNotEmpty())
+    }
 
     @When("l'organisateur crée une randonnée sur un sentier absent de la liste de la CCN")
     fun createsOnUnknownTrail() = create(trailId = "CCN-INCONNU")

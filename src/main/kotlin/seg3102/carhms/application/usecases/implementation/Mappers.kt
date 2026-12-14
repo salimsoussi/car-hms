@@ -20,6 +20,9 @@ internal fun Trail.toSummaryDto() = TrailSummaryDto(
     season = season.name,
     sector = sector,
     parkingAvailable = parkingAvailable,
+    startLatitude = startPoint.latitude,
+    startLongitude = startPoint.longitude,
+    route = route.segments.map { segment -> segment.map { listOf(it.latitude, it.longitude) } },
 )
 
 internal fun AddressCreateDto.toDomain() = Address(street, city, postalCode)

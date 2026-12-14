@@ -1,0 +1,273 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "TRAIL_NAME": "Lauriault",
+    "TRAIL_NAME_FR": "Lauriault",
+    "TRAIL_NUMB": "N/A",
+    "TRAIL_TYPE": 7,
+    "SURFACE": "Gravel / Gravier",
+    "PARKING": "Y",
+    "SEASON": "Year-Round / Toute l'année",
+    "DIFFICULTY": "Easy / Facile",
+    "SECTOR": "PARKWAY LOOP",
+    "HIKING": "Y"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -75.7942,
+      45.4686
+     ],
+     [
+      -75.799,
+      45.4712
+     ],
+     [
+      -75.8041,
+      45.473
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "TRAIL_NAME": "Ridge Road",
+    "TRAIL_NAME_FR": "Ridge Road",
+    "TRAIL_NUMB": "1",
+    "TRAIL_TYPE": 7,
+    "SURFACE": "Gravel / Gravier",
+    "PARKING": "Y",
+    "SEASON": "Year-Round / Toute l'année",
+    "DIFFICULTY": "Easy / Facile",
+    "SECTOR": "PARKWAY LOOP",
+    "HIKING": "Y"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -75.817,
+      45.495
+     ],
+     [
+      -75.8302,
+      45.505
+     ],
+     [
+      -75.845,
+      45.515
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "TRAIL_NAME": "Mccloskey",
+    "TRAIL_NAME_FR": "Mccloskey",
+    "TRAIL_NUMB": "2",
+    "TRAIL_TYPE": 7,
+    "SURFACE": "Gravel / Gravier",
+    "PARKING": "N",
+    "SEASON": "Year-Round / Toute l'année",
+    "DIFFICULTY": "Difficult / Difficile",
+    "SECTOR": "PARKWAY LOOP",
+    "HIKING": "Y"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -75.8205,
+      45.489
+     ],
+     [
+      -75.827,
+      45.4935
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "TRAIL_NAME": "Huron",
+    "TRAIL_NAME_FR": "Huron",
+    "TRAIL_NUMB": "3",
+    "TRAIL_TYPE": 7,
+    "SURFACE": "Gravel / Gravier",
+    "PARKING": "Y",
+    "SEASON": "Year-Round / Toute l'année",
+    "DIFFICULTY": "Difficult / Difficile",
+    "SECTOR": "PARKWAY LOOP",
+    "HIKING": "Y"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -75.81,
+      45.484
+     ],
+     [
+      -75.816,
+      45.488
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "TRAIL_NAME": "Pink Lake Trail",
+    "TRAIL_NAME_FR": "Sentier du Lac-Pink",
+    "TRAIL_NUMB": "N/A",
+    "TRAIL_TYPE": 7,
+    "SURFACE": "Soil / Sol",
+    "PARKING": "Y",
+    "SEASON": "Summer / Été",
+    "DIFFICULTY": "Intermediate / Intermédiaire",
+    "SECTOR": "PINK LAKE",
+    "HIKING": "Y"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -75.8105,
+      45.4665
+     ],
+     [
+      -75.815,
+      45.4682
+     ],
+     [
+      -75.8178,
+      45.466
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "TRAIL_NAME": "Wolf Trail",
+    "TRAIL_NAME_FR": "Sentier des Loups",
+    "TRAIL_NUMB": "36",
+    "TRAIL_TYPE": 7,
+    "SURFACE": "Soil / Sol",
+    "PARKING": "Y",
+    "SEASON": "Summer / Été",
+    "DIFFICULTY": "Difficult / Difficile",
+    "SECTOR": "MEECH LAKE",
+    "HIKING": "Y"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -75.889,
+      45.528
+     ],
+     [
+      -75.881,
+      45.534
+     ],
+     [
+      -75.873,
+      45.531
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "TRAIL_NAME": "King Mountain Trail",
+    "TRAIL_NAME_FR": "Sentier du Mont-King",
+    "TRAIL_NUMB": "15",
+    "TRAIL_TYPE": 7,
+    "SURFACE": "Soil / Sol",
+    "PARKING": "Y",
+    "SEASON": "Summer / Été",
+    "DIFFICULTY": "Intermediate / Intermédiaire",
+    "SECTOR": "CHAMPLAIN",
+    "HIKING": "Y"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -75.8596,
+      45.4876
+     ],
+     [
+      -75.863,
+      45.49
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "TRAIL_NAME": "Luskville Falls Trail",
+    "TRAIL_NAME_FR": "Sentier de la Chute-de-Luskville",
+    "TRAIL_NUMB": "N/A",
+    "TRAIL_TYPE": 7,
+    "SURFACE": "Soil / Sol",
+    "PARKING": "Y",
+    "SEASON": "Summer / Été",
+    "DIFFICULTY": "Difficult / Difficile",
+    "SECTOR": "LUSKVILLE",
+    "HIKING": "Y"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -76.0058,
+      45.5338
+     ],
+     [
+      -75.999,
+      45.539
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "TRAIL_NAME": "Ski Trail 1",
+    "TRAIL_NAME_FR": "Piste de ski 1",
+    "TRAIL_NUMB": "1",
+    "TRAIL_TYPE": 5,
+    "SURFACE": "Groomed snow / Neige damée",
+    "PARKING": "Y",
+    "SEASON": "Winter / Hiver",
+    "DIFFICULTY": "Easy / Facile",
+    "SECTOR": "PARKWAY LOOP",
+    "HIKING": "N"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -75.817,
+      45.495
+     ],
+     [
+      -75.825,
+      45.5
+     ]
+    ]
+   }
+  }
+ ]
+}

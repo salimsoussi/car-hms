@@ -48,3 +48,12 @@ Fonctionnalité: Créer une randonnée (CreateHike.createHike)
     Étant donné que l'utilisateur connecté est un randonneur sans certification
     Quand il tente de créer une randonnée
     Alors la création est refusée
+
+  Scénario: Point de rencontre choisi sur la carte
+    Quand l'organisateur crée une randonnée sur "Lac Pink" avec le point de rencontre "45.4665, -75.8105"
+    Alors une randonnée avec un identifiant unique est créée
+    Et son point de rencontre "45.4665, -75.8105" est enregistré et affiché avec le tracé du sentier
+
+  Scénario: Point de rencontre invalide
+    Quand l'organisateur crée une randonnée sur "Lac Pink" avec le point de rencontre "145.0, -75.8"
+    Alors la création est refusée

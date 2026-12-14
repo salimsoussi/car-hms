@@ -1,0 +1,36 @@
+name: Application complète
+
+# Déclenchement manuel : construit et démarre l'application avec Docker Compose, puis vérifie l'API de bout en bout.
+on:
+  workflow_dispatch:
+
+jobs:
+  application:
+    name: Docker Compose et tests de bout en bout
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v5
+
+      - name: Construire et démarrer (docker compose up)
+        timeout-minutes: 20
+        run: docker compose up -d --build
+
+      - name: Attendre le backend
+        timeout-minutes: 5
+        run: |
+          for i in $(seq 1 90); do
+            if curl -sf http://localhost:4200/api/hikes > /dev/null; then echo "prêt"; exit 0; fi
+            sleep 3
+          done
+          echo "le backend ne répond pas"; exit 1
+
+      - name: Tests de bout en bout
+        timeout-minutes: 5
+        run: bash scripts/smoke-test.sh http://localhost:4200
+
+      - name: Journaux
+        if: always()
+        run: docker compose logs --no-color backend | tail -300

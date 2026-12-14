@@ -16,6 +16,7 @@ class RegisterHikerImpl(
 ) : RegisterHiker {
 
     override fun registerHiker(hikerInfo: HikerCreateDto): String? = refusalAsNull {
+        if (hikerInfo.password.length < MIN_PASSWORD_LENGTH) return null
         val registration = HikerRegistration(
             email = hikerInfo.email,
             firstName = hikerInfo.firstName,
@@ -31,5 +32,9 @@ class RegisterHikerImpl(
         val hiker = hikerFacade.registerHiker(hikerInfo.invitationCode, registration, dateTimeService.now())
         identityService.createHikerAccount(hiker.email, hikerInfo.password)
         hiker.email
+    }
+
+    companion object {
+        const val MIN_PASSWORD_LENGTH = 8
     }
 }

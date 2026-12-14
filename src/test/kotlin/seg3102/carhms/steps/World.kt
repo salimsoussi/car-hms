@@ -29,6 +29,7 @@ import seg3102.carhms.domain.trail.entities.Trail
 import seg3102.carhms.domain.trail.facade.implementation.TrailFacadeImpl
 import seg3102.carhms.domain.trail.valueobjects.GeoPoint
 import seg3102.carhms.domain.trail.valueobjects.TrailData
+import seg3102.carhms.domain.trail.valueobjects.TrailRoute
 import seg3102.carhms.stubs.StubDateTimeService
 import seg3102.carhms.stubs.StubDomainEventEmitter
 import seg3102.carhms.stubs.StubEmailService
@@ -83,7 +84,7 @@ class World {
     val closeHike = CloseHikeImpl(hikeFacade, clock)
     val sendHikeReminder = SendHikeReminderImpl(hikeFacade, registrationFacade, trailFacade, weather, emails, clock)
     val createHike = CreateHikeImpl(hikeFacade, trailFacade, hikerFacade, ncc, clock)
-    val cancelHike = CancelHikeImpl(hikeFacade, registrationFacade, identity, emails, clock)
+    val cancelHike = CancelHikeImpl(hikeFacade, registrationFacade, trailFacade, hikerFacade, identity, emails, clock)
 
     // --- état du scénario --------------------------------------------------------------------
     var currentHikeId: UUID? = null
@@ -112,6 +113,7 @@ class World {
             difficulty = difficulty, season = season, sector = "Gatineau", zone = "Parc de la Gatineau",
             parkingAvailable = true, hikingAllowed = hikingAllowed,
             startPoint = GeoPoint(45.5, -75.9, "Stationnement P-$name"),
+            route = TrailRoute(listOf(listOf(GeoPoint(45.5, -75.9, ""), GeoPoint(45.51, -75.91, "")))),
         )
         trailRepository.save(trail)
         return trail

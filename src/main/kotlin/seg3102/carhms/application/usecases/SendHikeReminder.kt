@@ -6,4 +6,7 @@ import java.util.UUID
 interface SendHikeReminder {
     /** Étape 4 : rappel (avec avertissement météo éventuel) aux inscrits confirmés. */
     fun sendHikeReminder(hikeId: UUID): Boolean
+
+    /** Envoie les rappels de toutes les randonnées qui débutent dans les 24 h (appelé par la minuterie). */
+    fun sendDueReminders(): Int
 }

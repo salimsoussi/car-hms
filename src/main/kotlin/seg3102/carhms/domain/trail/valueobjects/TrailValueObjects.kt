@@ -8,6 +8,13 @@ data class GeoPoint(val latitude: Double, val longitude: Double, val description
     override fun toString(): String = description
 }
 
+/** Tracé d'un sentier : un ou plusieurs segments (suites de points), pour l'affichage sur une carte. */
+data class TrailRoute(val segments: List<List<GeoPoint>>) {
+    companion object {
+        val EMPTY = TrailRoute(emptyList())
+    }
+}
+
 /** Données d'un sentier traduites du modèle de la CCN (couche anticorruption). */
 data class TrailData(
     val trailId: String,
@@ -21,4 +28,5 @@ data class TrailData(
     val parkingAvailable: Boolean,
     val hikingAllowed: Boolean,
     val startPoint: GeoPoint,
+    val route: TrailRoute = TrailRoute.EMPTY,
 )

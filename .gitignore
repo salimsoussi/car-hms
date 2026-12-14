@@ -6,3 +6,6 @@ build/
 out/
 .kotlin/
 .DS_Store
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/

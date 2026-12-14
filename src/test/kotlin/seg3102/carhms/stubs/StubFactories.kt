@@ -37,6 +37,7 @@ class StubHikeFactory : HikeFactory {
         registrationDeadline = plan.registrationDeadline,
         capacity = plan.capacity,
         createdAt = createdAt,
+        meetingPoint = plan.meetingPoint,
     )
 }
 
@@ -73,5 +74,6 @@ class StubTrailFactory : TrailFactory {
         parkingAvailable = data.parkingAvailable,
         hikingAllowed = data.hikingAllowed,
         startPoint = data.startPoint,
+        route = data.route,
     )
 }

@@ -44,6 +44,14 @@ class HikeFacadeImpl(
     override fun openHikes(): List<Hike> =
         hikeRepository.findAll().filter { it.status == HikeStatus.OUVERTE }.sortedBy { it.startDateTime }
 
+    override fun allHikes(): List<Hike> = hikeRepository.findAll().sortedBy { it.startDateTime }
+
+    override fun hikesOfTrail(trailId: String): List<Hike> = allHikes().filter { it.trailId == trailId }
+
+    override fun hikesDueForClosing(now: LocalDateTime): List<Hike> = allHikes().filter { it.needsClosing(now) }
+
+    override fun hikesDueForReminder(now: LocalDateTime): List<Hike> = allHikes().filter { it.needsReminder(now) }
+
     override fun markFull(hikeId: UUID, actor: String, now: LocalDateTime) {
         val hike = requireHike(hikeId)
         hike.markFull(actor, now)

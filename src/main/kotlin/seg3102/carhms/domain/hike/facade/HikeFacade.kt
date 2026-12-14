@@ -21,6 +21,15 @@ interface HikeFacade {
     /** Randonnées au statut OUVERTE, triées par date et heure de début. */
     fun openHikes(): List<Hike>
 
+    /** Toutes les randonnées, triées par date de début. */
+    fun allHikes(): List<Hike>
+
+    fun hikesOfTrail(trailId: String): List<Hike>
+
+    fun hikesDueForClosing(now: LocalDateTime): List<Hike>
+
+    fun hikesDueForReminder(now: LocalDateTime): List<Hike>
+
     fun markFull(hikeId: UUID, actor: String, now: LocalDateTime)
 
     fun reopen(hikeId: UUID, actor: String, now: LocalDateTime)

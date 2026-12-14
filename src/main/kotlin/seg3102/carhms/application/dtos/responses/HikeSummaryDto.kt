@@ -11,4 +11,5 @@ data class HikeSummaryDto(
     val difficulty: String,
     val organizerName: String,
     val remainingPlaces: Int,
+    val status: String = "OUVERTE",
 )

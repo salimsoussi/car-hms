@@ -46,4 +46,7 @@ class SendHikeReminderImpl(
         hikeFacade.markReminderSent(hike.id, confirmed.size, now)
         true
     } ?: false
+
+    override fun sendDueReminders(): Int =
+        hikeFacade.hikesDueForReminder(dateTimeService.now()).count { sendHikeReminder(it.id) }
 }

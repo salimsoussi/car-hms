@@ -9,4 +9,8 @@ data class TrailSummaryDto(
     val season: String,
     val sector: String,
     val parkingAvailable: Boolean,
+    val startLatitude: Double? = null,
+    val startLongitude: Double? = null,
+    /** Tracé : segments de points [latitude, longitude]. */
+    val route: List<List<List<Double>>> = emptyList(),
 )

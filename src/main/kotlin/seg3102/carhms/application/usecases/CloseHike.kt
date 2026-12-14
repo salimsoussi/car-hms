@@ -6,4 +6,7 @@ import java.util.UUID
 interface CloseHike {
     /** Étape 2 : statut mis à fermée lorsque la date limite est atteinte. */
     fun closeHike(hikeId: UUID): Boolean
+
+    /** Ferme toutes les randonnées dont la date limite est atteinte (appelé par la minuterie). */
+    fun closeDueHikes(): Int
 }

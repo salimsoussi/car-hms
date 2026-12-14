@@ -7,6 +7,7 @@ import seg3102.carhms.application.services.NccTrailService
 import seg3102.carhms.application.usecases.CreateHike
 import seg3102.carhms.domain.hike.facade.HikeFacade
 import seg3102.carhms.domain.hike.valueobjects.HikePlan
+import seg3102.carhms.domain.hike.valueobjects.MeetingPoint
 import seg3102.carhms.domain.hike.valueobjects.OrganizerCredentials
 import seg3102.carhms.domain.hike.valueobjects.TrailConditions
 import seg3102.carhms.domain.hiker.facade.HikerFacade
@@ -51,8 +52,15 @@ class CreateHikeImpl(
                 expectedDuration = hikeInfo.expectedDuration,
                 registrationDeadline = hikeInfo.registrationDeadline,
                 capacity = hikeInfo.capacity,
+                meetingPoint = meetingPoint(hikeInfo),
             ),
             now = dateTimeService.now(),
         )
+    }
+
+    private fun meetingPoint(hikeInfo: HikeCreateDto): MeetingPoint? {
+        val latitude = hikeInfo.meetingLatitude ?: return null
+        val longitude = hikeInfo.meetingLongitude ?: return null
+        return MeetingPoint(latitude, longitude)
     }
 }

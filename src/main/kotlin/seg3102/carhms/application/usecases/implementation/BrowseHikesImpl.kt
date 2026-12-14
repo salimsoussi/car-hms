@@ -51,22 +51,17 @@ class BrowseHikesImpl(
             remainingPlaces = remainingPlaces(hike),
             status = hike.status.name,
             organizerName = organizerName(hike),
+            organizerEmail = hike.organizerEmail,
+            meetingLatitude = hike.meetingPoint?.latitude,
+            meetingLongitude = hike.meetingPoint?.longitude,
         )
     }
 
-    private fun toSummary(hike: Hike) = HikeSummaryDto(
-        hikeId = hike.id,
-        title = hike.title,
-        trailName = trailFacade.findTrail(hike.trailId)?.name ?: hike.trailId,
-        startDateTime = hike.startDateTime,
-        difficulty = hike.difficulty.name,
-        organizerName = organizerName(hike),
-        remainingPlaces = remainingPlaces(hike),
-    )
+    private val summaries = HikeSummaryMapper(registrationFacade, trailFacade, hikerFacade)
 
-    private fun remainingPlaces(hike: Hike): Int =
-        (hike.capacity - registrationFacade.confirmedCount(hike.id)).coerceAtLeast(0)
+    private fun toSummary(hike: Hike) = summaries.toSummary(hike)
 
-    private fun organizerName(hike: Hike): String =
-        hikerFacade.findHiker(hike.organizerEmail)?.fullName ?: hike.organizerEmail
+    private fun remainingPlaces(hike: Hike): Int = summaries.remainingPlaces(hike)
+
+    private fun organizerName(hike: Hike): String = summaries.organizerName(hike)
 }

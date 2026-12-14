@@ -13,4 +13,6 @@ data class HikeCreateDto(
     val expectedDuration: Duration,
     val registrationDeadline: LocalDateTime,
     val capacity: Int,
+    val meetingLatitude: Double? = null,
+    val meetingLongitude: Double? = null,
 )

@@ -15,4 +15,7 @@ class CloseHikeImpl(
         hikeFacade.closeHike(hikeId, dateTimeService.now())
         true
     } ?: false
+
+    override fun closeDueHikes(): Int =
+        hikeFacade.hikesDueForClosing(dateTimeService.now()).count { closeHike(it.id) }
 }

@@ -17,6 +17,15 @@ data class StatusChange(
     val reason: String? = null,
 )
 
+/** Point de rencontre choisi sur la carte par l'organisateur (fonctionnalité Carte de randonnée). */
+data class MeetingPoint(val latitude: Double, val longitude: Double) {
+    init {
+        if (latitude !in -90.0..90.0 || longitude !in -180.0..180.0) {
+            throw seg3102.carhms.domain.common.DomainException("point de rencontre invalide")
+        }
+    }
+}
+
 /** Informations saisies par l'organisateur (CU-10, étape 3). */
 data class HikePlan(
     val title: String,
@@ -25,6 +34,7 @@ data class HikePlan(
     val expectedDuration: Duration,
     val registrationDeadline: LocalDateTime,
     val capacity: Int,
+    val meetingPoint: MeetingPoint? = null,
 )
 
 /** Ce que le sous-domaine Randonnées doit savoir de l'organisateur (copie, pas une référence). */
