@@ -166,7 +166,7 @@ Le tracé d'un sentier est affiché sur une carte quand un sentier est présent�
 
 ## 7. Démonstration
 
-Vidéo : LIEN_VIDEO
+Vidéo : https://uottawa-my.sharepoint.com/personal/ssous046_uottawa_ca/_layouts/15/guestaccess.aspx?share=IQDt3fyDy_UpS7N5annX-aW-AerOJSx0t8AV4LHquRtStc0&e=397kJA
 
 ## 8. Références
 
